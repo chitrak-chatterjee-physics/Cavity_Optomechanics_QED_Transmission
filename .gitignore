@@ -40,3 +40,10 @@ htmlcov/
 Thumbs.db
 .vscode/
 .idea/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.tar.gz
+.DS_Store
