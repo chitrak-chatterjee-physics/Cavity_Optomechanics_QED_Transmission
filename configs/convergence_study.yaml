@@ -1,0 +1,57 @@
+# Baseline Gaussian configuration for systematic convergence sweeps
+# (Tier 2 thermofield-TEDOPA-MPS vs. Tier 1 exact normal-mode Gaussian).
+# All values in internal natural units (hbar = k_B = 1); see CONVENTIONS.md.
+seed: 0
+
+system:
+  frequencies: [1.0, 1.1]
+  hopping: [[0.0, 0.2], [0.2, 0.0]]
+  single_mode_squeezing: [0.0, 0.0]
+  two_mode_squeezing: [[0.0, 0.04], [0.04, 0.0]]
+  kerr: [0.0, 0.0]
+  bath_coupling: [1.0, 0.0]
+
+bath:
+  alpha: 0.05
+  omega_c: 1.5
+  ohmicity: 1.0
+  omega_max: 5.0
+  temperature: 0.5
+  n_quad_grid: 1000
+  n_normal_modes: 100
+
+initial_state:
+  two_mode_squeeze_r: 0.0
+  two_mode_squeeze_phi: 0.0
+  modes:
+    - kind: "coherent"
+      alpha_re: 0.5
+      alpha_im: 0.0
+      r: 0.0
+      phi: 0.0
+      n_th: 0.0
+    - kind: "vacuum"
+      alpha_re: 0.0
+      alpha_im: 0.0
+      r: 0.0
+      phi: 0.0
+      n_th: 0.0
+
+time:
+  t_max: 2.0
+  dt: 0.05
+  tcl2_dt: 0.01
+
+tedopa:
+  chain_length: 6
+
+mps:
+  d_system: 7
+  d_bath: 4
+  chi_max: 24
+  eps_trunc: 1.0e-10
+
+wigner:
+  x_lim: 4.5
+  p_lim: 4.5
+  n_grid: 51
