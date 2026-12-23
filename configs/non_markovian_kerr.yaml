@@ -1,0 +1,57 @@
+# Two-mode bosonic system with Kerr nonlinearity in a structured Ohmic bath
+# demonstrating Wigner negativity alongside non-Markovian divisibility and
+# system-bath entanglement entropy. All values in internal units (hbar = k_B = 1).
+seed: 0
+
+system:
+  frequencies: [1.0, 1.0]
+  hopping: [[0.0, 0.2], [0.2, 0.0]]
+  single_mode_squeezing: [0.0, 0.0]
+  two_mode_squeezing: [[0.0, 0.0], [0.0, 0.0]]
+  kerr: [0.4, 0.0]
+  bath_coupling: [1.0, 0.0]
+
+bath:
+  alpha: 0.08
+  omega_c: 1.5
+  ohmicity: 1.0
+  omega_max: 6.0
+  temperature: 0.0
+  n_quad_grid: 2000
+  n_normal_modes: 120
+
+initial_state:
+  two_mode_squeeze_r: 0.0
+  two_mode_squeeze_phi: 0.0
+  modes:
+    - kind: "coherent"
+      alpha_re: 1.0
+      alpha_im: 0.0
+      r: 0.0
+      phi: 0.0
+      n_th: 0.0
+    - kind: "vacuum"
+      alpha_re: 0.0
+      alpha_im: 0.0
+      r: 0.0
+      phi: 0.0
+      n_th: 0.0
+
+time:
+  t_max: 6.0
+  dt: 0.05
+  tcl2_dt: 0.01
+
+tedopa:
+  chain_length: 20
+
+mps:
+  d_system: 10
+  d_bath: 4
+  chi_max: 32
+  eps_trunc: 1.0e-10
+
+wigner:
+  x_lim: 4.5
+  p_lim: 4.5
+  n_grid: 61

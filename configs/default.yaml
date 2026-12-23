@@ -1,0 +1,58 @@
+# General two-mode Gaussian bosonic system coupled to a structured bosonic bath.
+# All values in internal natural units (hbar = k_B = 1); see CONVENTIONS.md.
+seed: 0
+
+system:
+  frequencies: [1.0, 1.1]        # mode frequencies [omega_1, omega_2]
+  hopping: [[0.0, 0.15], [0.15, 0.0]]  # coherent hopping J_ij (symmetric, zero diag)
+  single_mode_squeezing: [0.0, 0.0]    # g_j for (g_j/2)(a_j^2 + a_j^dag^2)
+  two_mode_squeezing: [[0.0, 0.05], [0.05, 0.0]]  # lambda_jk for (a_j a_k + a_j^dag a_k^dag)
+  kerr: [0.0, 0.0]               # chi_j for (chi_j/2) a_j^dag^2 a_j^2 (0 => Gaussian)
+  bath_coupling: [1.0, 0.0]      # c_j in A_S = sum_j c_j x_j
+
+bath:
+  alpha: 0.05                    # dimensionless coupling strength
+  omega_c: 2.0                   # exponential cutoff frequency
+  ohmicity: 1.0                  # s: 1=Ohmic, <1=sub-Ohmic, >1=super-Ohmic
+  omega_max: 8.0                 # hard frequency truncation for TEDOPA/normal modes
+  temperature: 0.5               # T (beta = 1/T); set 0.0 for zero temperature
+  n_quad_grid: 2000              # quadrature grid size for Stieltjes / memory kernels
+  n_normal_modes: 120            # discrete bath modes for exact Gaussian benchmark
+
+initial_state:
+  # Supported kinds per mode: "vacuum", "coherent", "squeezed_vacuum", "thermal"
+  # For two-mode squeezed vacuum, set two_mode_squeeze_r > 0 (overrides per-mode)
+  two_mode_squeeze_r: 0.0
+  two_mode_squeeze_phi: 0.0
+  modes:
+    - kind: "coherent"
+      alpha_re: 0.8
+      alpha_im: 0.0
+      r: 0.0
+      phi: 0.0
+      n_th: 0.0
+    - kind: "vacuum"
+      alpha_re: 0.0
+      alpha_im: 0.0
+      r: 0.0
+      phi: 0.0
+      n_th: 0.0
+
+time:
+  t_max: 6.0                     # total evolution time
+  dt: 0.05                       # output / TEBD time step
+  tcl2_dt: 0.01                  # fine step for TCL2 integration & divisibility
+
+tedopa:
+  chain_length: 24               # M per chain (Lieb-Robinson: M > omega_max * T_max / 2)
+
+mps:
+  d_system: 10                   # local Fock cutoff for system modes
+  d_bath: 4                      # local Fock cutoff for bath chain modes
+  chi_max: 32                    # maximum MPS bond dimension
+  eps_trunc: 1.0e-10             # SVD singular-value truncation threshold
+
+wigner:
+  x_lim: 4.5
+  p_lim: 4.5
+  n_grid: 61

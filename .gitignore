@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environments & caches
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data, large outputs & secrets
+# Leading slash: ignore only the top-level data/, never src/<pkg>/data/
+/data/
+*.h5
+*.hdf5
+*.root
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.csv
+!tests/fixtures/**
+.env
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

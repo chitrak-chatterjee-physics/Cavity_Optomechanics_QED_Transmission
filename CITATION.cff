@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it as below."
+title: "Cavity Optomechanics & QED Non-Markovian Bosonic Dynamics"
+authors:
+  - family-names: "Chatterjee"
+    given-names: "Chitrak"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+version: 0.1.0
+# date-released: YYYY-MM-DD  (set when you tag a release)
+license: MIT
+repository-code: "https://github.com/chitrak-chatterjee-physics/Cavity_Optomechanics_QED_Transmission"
