@@ -20,11 +20,11 @@ $$J(\omega) = \alpha\,\omega\left(\frac{\omega}{\omega_c}\right)^{s-1} e^{-\omeg
 - **Tier 1 (Gaussian benchmark, $\chi_j = 0$):** exact normal-mode symplectic evolution and second-order time-convolutionless (TCL2 / Hu–Paz–Zhang) equations for $(\mathbf{d}(t), \boldsymbol{\sigma}(t))$, diagnosing Wigner stochastic divisibility ($\mathbf{Y}_t \ge 0$) vs. quantum CP-divisibility ($\mathbf{Y}_t + \frac{i}{2}(\boldsymbol{\Omega} - \mathbf{X}_t\boldsymbol{\Omega}\mathbf{X}_t^T) \ge 0$).
 - **Tier 2 (Non-Gaussian & strong non-Markovian regime):** finite-temperature thermofield purification (de Vega & Bañuls, *PRL* 2015) with effective densities $J_1(\omega)=J(\omega)[1+n(\omega)]$ and $J_2(\omega)=J(\omega)n(\omega)$, mapped via discretized Stieltjes/TEDOPA onto 1D tight-binding chains and evolved as a pure-state MPS with 2nd-order Suzuki–Trotter TEBD.
 
-All conventions ($$\hbar = k_B = 1$,
+All conventions ($$\hbar = k_B = 1,
 \[
 [\hat{x}_j, \hat{p}_k] = i\delta_{jk},
-\]
-$\boldsymbol{\sigma}_{\text{vac}} = \frac{1}{2}\mathbf{I}$$ ---) live in [CONVENTIONS.md](CONVENTIONS.md).
+\]\\
+\boldsymbol{\sigma}_{\text{vac}} = \frac{1}{2}\mathbf{I}$$ ---) live in [CONVENTIONS.md](CONVENTIONS.md).
 
 ## Engineering and validation
 Verified by `pytest -v --cov=src` (see `tests/`):
