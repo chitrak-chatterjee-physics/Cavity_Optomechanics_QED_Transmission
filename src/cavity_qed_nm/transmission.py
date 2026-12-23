@@ -216,7 +216,7 @@ def solve_kerr_steady_state(config: KerrCavityConfig) -> KerrSteadyStateResult:
     rhs[0] = 1.0
     vec_rho = np.linalg.solve(mat, rhs)
     rho = vec_rho.reshape((d, d), order="F")
-    rho = 0.5 * (rho + rho.conj().T)
+    rho = np.asarray(0.5 * (rho + rho.conj().T), dtype=np.complex128)
     rho = rho / float(assert_real_residual(np.trace(rho), name="kerr_rho_trace"))
 
     alpha_ss = complex(np.trace(rho @ a))
