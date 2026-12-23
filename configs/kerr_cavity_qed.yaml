@@ -1,0 +1,12 @@
+# Driven Kerr-cavity QED transmission preset (photon blockade regime |chi| > kappa).
+# Internal units (hbar = k_B = 1); see CONVENTIONS.md.
+seed: 0
+
+kerr_cavity:
+  detuning_0: 0.0          # bare laser detuning Delta_0 = omega_c - omega_L
+  chi: 0.8                 # Kerr strength in (chi/2) a^dag^2 a^2
+  drive_amplitude: 0.08    # weak coherent drive E
+  kappa_1: 0.1
+  kappa_2: 0.1
+  kappa_int: 0.0
+  fock_dim: 12

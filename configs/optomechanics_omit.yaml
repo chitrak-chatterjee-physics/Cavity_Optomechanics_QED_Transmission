@@ -1,0 +1,22 @@
+# Resolved-sideband red-detuned cavity optomechanics preset exhibiting
+# Optomechanically Induced Transparency (OMIT). Internal units (hbar = k_B = 1).
+seed: 0
+
+optomechanics:
+  detuning_0: 1.0          # bare laser detuning Delta_0 = omega_c - omega_L
+  omega_m: 1.0             # mechanical resonance frequency
+  g0: 0.01                 # single-photon radiation-pressure coupling
+  drive_amplitude: 1.0     # laser drive E
+  kappa_1: 0.1             # input feed port rate
+  kappa_2: 0.1             # output feed port rate
+  kappa_int: 0.0           # intrinsic optical loss rate
+  gamma_m: 0.005           # Markovian mechanical damping (used when bath alpha=0)
+
+bath:
+  alpha: 0.0
+  omega_c: 2.0
+  ohmicity: 1.0
+  omega_max: 6.0
+  temperature: 0.0
+  n_quad_grid: 1000
+  n_normal_modes: 100

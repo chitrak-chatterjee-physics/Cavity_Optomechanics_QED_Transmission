@@ -44,3 +44,19 @@
 - **Grid Indexing:** Always pass `indexing="ij"` explicitly to `np.meshgrid`.
 - **Phase-Space Integration:** Quadrature integrals over $(x, p)$ use uniform grids with composite trapezoidal rule; Wigner negativity volume is $\mathcal{N}_W = \iint |W(x, p)|\,dx\,dp - 1$.
 
+## 4. Cavity Optomechanics & Input–Output Transmission Conventions
+- **Rotating-Frame Optomechanics Hamiltonian ($\hbar = 1$, laser drive at $\omega_L$, $\Delta_0 = \omega_c - \omega_L$):**
+  $$\hat{H}_{\text{OM}}^{\text{rot}} = \Delta_0 \hat{a}^\dagger \hat{a} + \omega_m \hat{b}^\dagger \hat{b} - g_0 \hat{a}^\dagger \hat{a}(\hat{b} + \hat{b}^\dagger) + i E(\hat{a}^\dagger - \hat{a}),$$
+  with $\hat{b} + \hat{b}^\dagger = \sqrt{2}\,\hat{q}$. Choosing laser phase such that steady-state $\alpha_s \in \mathbb{R}_{>0}$ gives $G = g_0 \alpha_s$ and linearized fluctuation Hamiltonian $\hat{H}_{\text{lin}} = \Delta\,\delta\hat{a}^\dagger\delta\hat{a} + \omega_m\,\delta\hat{b}^\dagger\delta\hat{b} - G(\delta\hat{a}+\delta\hat{a}^\dagger)(\delta\hat{b}+\delta\hat{b}^\dagger)$.
+- **Driven Kerr-Cavity QED Hamiltonian (rotating frame of drive $\omega_L$):**
+  $$\hat{H}_{\text{Kerr}}^{\text{rot}} = \Delta_0 \hat{a}^\dagger \hat{a} + \frac{\chi}{2}\hat{a}^\dagger\hat{a}^\dagger\hat{a}\hat{a} + i E(\hat{a}^\dagger - \hat{a}).$$
+  *(Note: normal-ordered $\frac{\chi}{2}\hat{a}^{\dagger 2}\hat{a}^2$ matches Section 3; to specify an unhalved $\chi_{\text{raw}}\hat{a}^{\dagger 2}\hat{a}^2$ term, pass $\chi = 2\chi_{\text{raw}}$.)*
+- **Input–Output Fourier Convention:**
+  $$\hat{f}[\omega] = \int_{-\infty}^{+\infty} e^{+i\omega t}\,\hat{f}(t)\,dt, \qquad \hat{a}_{\text{out}, j}[\omega] = \hat{a}_{\text{in}, j}[\omega] - \sqrt{\kappa_j}\,\delta\hat{a}[\omega],$$
+  with total cavity linewidth $\kappa = \kappa_1 + \kappa_2 + \kappa_{\text{int}}$.
+- **Susceptibility & Transmission:** $\boldsymbol{\chi}_R(\omega) = (-i\omega\mathbf{I} - \mathbf{A}_{\text{eff}})^{-1}$, $S_{21}(\omega) = -\sqrt{\kappa_1\kappa_2}\,\chi_{aa}(\omega)$, and $T(\omega) = |S_{21}(\omega)|^2$.
+- **Structured Mechanical Bath Self-Energy (matching $\hat{H}_{\text{int}} = \hat{q} \otimes \int \sqrt{J(\omega)}(\hat{b}_\omega + \hat{b}_\omega^\dagger)\,d\omega$):**
+  $$\Sigma_B(\omega) = \mathcal{P}\!\int_0^{\omega_{\max}} d\omega'\,\frac{J(\omega')}{\omega - \omega'} - i\pi J(\omega).$$
+- **Instability Policy:** Linearized steady-state spectra require $\max_k \operatorname{Re}\lambda_k(\mathbf{A}_{\text{eff}}) < 0$; unstable regimes always report `is_stable=False` and `max_growth_rate > 0`.
+
+
