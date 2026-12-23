@@ -61,8 +61,8 @@ plot_benchmark_and_witnesses(result, save_path="assets/summary.png")
 - Future extension: cavity optomechanics radiation-pressure coupling and QED transmission spectrum modules built on top of `cavity_qed_nm`.
 
 ## Coding Assistance 
-Gemini Helium
+The author used Gemini Helium for coding assistance.
 
 ## Citation and license
 See [CITATION.cff](CITATION.cff). 
-The project is licensed under the MIT license. See [LICENSE](LICENSE)) for further details.
+The project is licensed under the MIT license. See [LICENSE](LICENSE) for further details.
